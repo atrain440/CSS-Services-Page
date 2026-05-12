@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Culture Shift Studio — Ways to Work Together</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #003D5B;
+    --teal: #02798C;
+    --steel: #30638E;
+    --gold: #ECAF48;
+    --coral: #D04A5B;
+    --charcoal: #333333;
+    --white: #FFFFFF;
+    --off-white: #F7F9FA;
+    --light-teal: #E8F4F6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Open Sans', Georgia, serif;
+    color: var(--charcoal);
+    background: var(--off-white);
+    line-height: 1.6;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    color: var(--white);
+    padding: 72px 40px 64px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: var(--teal);
+    opacity: 0.12;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.10;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 600px;
+    margin: 0 auto 32px;
+    opacity: 0.85;
+  }
+
+  .hero-differentiator {
+    display: inline-block;
+    background: rgba(2, 121, 140, 0.25);
+    border-left: 3px solid var(--gold);
+    padding: 16px 24px;
+    text-align: left;
+    max-width: 600px;
+    font-size: 15px;
+    line-height: 1.7;
+    font-style: italic;
+    margin-top: 8px;
+  }
+
+  /* WHY AMY SECTION */
+  .why-section {
+    background: var(--teal);
+    color: var(--white);
+    padding: 56px 40px;
+    text-align: center;
+  }
+
+  .why-section h2 {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    opacity: 0.9;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .why-card {
+    background: rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 24px 20px;
+    text-align: left;
+  }
+
+  .why-card-icon {
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+
+  .why-card h3 {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .why-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0.9;
+  }
+
+  /* PATHWAY STRIP */
+  .pathway {
+    background: var(--navy);
+    padding: 32px 40px;
+    overflow-x: auto;
+  }
+
+  .pathway-label {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .pathway-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: nowrap;
+    min-width: 600px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .pathway-step {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 6px;
+    padding: 12px 16px;
+    text-align: center;
+    flex: 1;
+    min-width: 100px;
+  }
+
+  .pathway-step .step-price {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .pathway-step .step-name {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .pathway-arrow {
+    color: var(--teal);
+    font-size: 18px;
+    padding: 0 6px;
+    flex-shrink: 0;
+  }
+
+  /* OFFERS SECTION */
+  .offers-section {
+    padding: 64px 40px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .section-eyebrow {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 12px;
+  }
+
+  .section-header h2 {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+
+  /* OFFER CARDS */
+  .offer-card {
+    background: var(--white);
+    border-radius: 12px;
+    margin-bottom: 32px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,61,91,0.08);
+    transition: box-shadow 0.2s ease;
+  }
+
+  .offer-card:hover {
+    box-shadow: 0 6px 32px rgba(0,61,91,0.14);
+  }
+
+  .offer-header {
+    padding: 28px 32px 20px;
+    border-bottom: 1px solid rgba(0,61,91,0.08);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .offer-header-left {
+    flex: 1;
+  }
+
+  .offer-tag {
+    display: inline-block;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+
+  .tag-entry { background: #E8F4F6; color: var(--teal); }
+  .tag-focus { background: #FDF3E3; color: #B8860B; }
+  .tag-team { background: #EDF2F8; color: var(--steel); }
+  .tag-assessment { background: #FDE8EB; color: var(--coral); }
+  .tag-partnership { background: #E8F4F6; color: var(--navy); }
+
+  .offer-header h3 {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .offer-duration {
+    font-size: 13px;
+    color: var(--teal);
+    font-weight: 600;
+  }
+
+  .offer-price-block {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .offer-price {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.1;
+  }
+
+  .offer-price-note {
+    font-size: 12px;
+    color: #888;
+    margin-top: 2px;
+  }
+
+  .offer-body {
+    padding: 24px 32px 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .offer-body.single-col {
+    grid-template-columns: 1fr;
+  }
+
+  .offer-description {
+    font-size: 15px;
+    color: var(--charcoal);
+    line-height: 1.7;
+  }
+
+  .offer-benefits h4 {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 12px;
+  }
+
+  .offer-benefits ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .offer-benefits li {
+    font-size: 14px;
+    color: var(--charcoal);
+    padding: 5px 0 5px 20px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .offer-benefits li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-weight: 700;
+  }
+
+  .offer-deliverable {
+    background: var(--light-teal);
+    border-left: 3px solid var(--teal);
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--navy);
+    border-radius: 0 6px 6px 0;
+    margin-top: 12px;
+  }
+
+  .offer-deliverable strong {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+    color: var(--teal);
+  }
+
+  .offer-benefits-row {
+    grid-column: 1 / -1;
+    border-top: 1px solid rgba(0,61,91,0.08);
+    padding-top: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .benefits-block h4 {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .benefits-block.outcomes h4 { color: var(--navy); }
+  .benefits-block.choose h4 { color: var(--teal); }
+
+  .benefits-block ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .benefits-block li {
+    font-size: 14px;
+    color: var(--charcoal);
+    padding: 5px 0 5px 22px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .benefits-block.outcomes li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  .benefits-block.choose li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-weight: 700;
+  }
+
+  @media (max-width: 640px) {
+    .offer-benefits-row { grid-template-columns: 1fr; }
+  }
+
+  /* PARTNERSHIP CARD special */
+  .offer-card.flagship {
+    border: 2px solid var(--gold);
+  }
+
+  .flagship-banner {
+    background: var(--gold);
+    text-align: center;
+    padding: 8px;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+
+  .year-block {
+    background: var(--off-white);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-top: 12px;
+  }
+
+  .year-block h5 {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .year-block p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--charcoal);
+  }
+
+  .pilot-callout {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-top: 20px;
+    grid-column: 1 / -1;
+  }
+
+  .pilot-callout h4 {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .pilot-callout p {
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0.9;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--navy);
+    color: var(--white);
+    padding: 64px 40px;
+    text-align: center;
+  }
+
+  .cta-section h2 {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: clamp(22px, 4vw, 34px);
+    font-weight: 800;
+    margin-bottom: 16px;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-section p {
+    font-size: 16px;
+    opacity: 0.85;
+    max-width: 480px;
+    margin: 0 auto 32px;
+    line-height: 1.7;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .cta-btn:hover {
+    background: #d49c30;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .hero, .why-section, .offers-section, .cta-section { padding-left: 20px; padding-right: 20px; }
+    .offer-body { grid-template-columns: 1fr; }
+    .offer-header { flex-direction: column; }
+    .offer-price-block { text-align: left; }
+    .pathway { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Culture Shift Studio</p>
+  <h1>Ways to Work Together</h1>
+  <p class="hero-sub">Most culture change work stays in your head. This work moves through your whole organization, because real change isn't understood, it's felt and practiced.</p>
+  <div class="hero-differentiator">
+    "I don't just teach the Unlearning Cycle. I've lived it for over a decade. This is embodied practice, not another framework to file away."
+    <br><br>
+    <strong style="font-style:normal; font-size:13px; opacity:0.8;">— Amy J. Wilson, Culture Futurist &amp; Founder, Culture Shift Studio</strong>
+  </div>
+</section>
+
+<!-- WHY AMY -->
+<section class="why-section">
+  <h2>Why Work With Amy?</h2>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-card-icon">🔬</div>
+      <h3>Original Frameworks</h3>
+      <p>The Pattern Shift Wheel and Unlearning Cycle aren't borrowed models. They're built from 20+ years of leading culture change inside governments, nonprofits, and mission-driven orgs.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-card-icon">🫀</div>
+      <h3>Embodied, Not Just Intellectual</h3>
+      <p>Other consultants give you a deck. Amy gives you an experience that moves through awareness, aspiration, acceptance, action, and accountability until change actually sticks.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-card-icon">🏛️</div>
+      <h3>Proven at Scale</h3>
+      <p>Co-creator of the Better Government Movement: 5,000+ public servants, 112 federal agencies. Author of <em>Empathy for Change</em>. Speaker at the White House, UN, Google, Stanford.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-card-icon">🌱</div>
+      <h3>Built for the Long Game</h3>
+      <p>The goal is never dependency on Amy. Every engagement builds your team's own capacity to name patterns, run experiments, and keep the culture evolving after she leaves.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PATHWAY -->
+<div class="pathway">
+  <p class="pathway-label">One natural pathway — start anywhere that fits</p>
+  <div class="pathway-flow">
+    <div class="pathway-step">
+      <span class="step-name">The Map</span>
+    </div>
+    <div class="pathway-arrow">›</div>
+    <div class="pathway-step">
+      <span class="step-name">The Deep Dive</span>
+    </div>
+    <div class="pathway-arrow">›</div>
+    <div class="pathway-step">
+      <span class="step-name">30-Day Shift</span>
+    </div>
+    <div class="pathway-arrow">›</div>
+    <div class="pathway-step">
+      <span class="step-name">The Diagnosis</span>
+    </div>
+    <div class="pathway-arrow">›</div>
+    <div class="pathway-step">
+      <span class="step-name">Partnership</span>
+    </div>
+  </div>
+</div>
+
+<!-- OFFERS -->
+<section class="offers-section">
+  <div class="section-header">
+    <p class="section-eyebrow">The Work</p>
+    <h2>Five Ways to Shift Your Culture</h2>
+  </div>
+
+  <!-- THE MAP -->
+  <div class="offer-card">
+    <div class="offer-header">
+      <div class="offer-header-left">
+        <span class="offer-tag tag-entry">Entry Point</span>
+        <h3>The Map</h3>
+        <span class="offer-duration">60 minutes · No pre-work required</span>
+      </div>
+      </div>
+    </div>
+    <div class="offer-body">
+      <div>
+        <p class="offer-description">Your first look through the Pattern Shift Wheel. You'll see which of the 8 organizational patterns are most active in your culture, get a glimpse of the dream states on the other side, and leave with a clear sense of what's possible. No homework. Just show up.</p>
+        <div class="offer-deliverable">
+          <strong>You leave with</strong>
+          A clear picture of your top active patterns and a sense of where to focus next.
+        </div>
+      </div>
+      <div class="offer-benefits">
+        <h4>This is right for you if...</h4>
+        <ul>
+          <li>You know something's off but can't quite name it</li>
+          <li>You want to see the framework before committing</li>
+          <li>You're a leader who needs language for what your team is experiencing</li>
+          <li>You want a fast, low-risk way to explore this work</li>
+        </ul>
+      </div>
+      <div class="offer-benefits-row">
+        <div class="benefits-block outcomes">
+          <h4>What you gain</h4>
+          <ul>
+            <li>Language to name what's been hard to articulate</li>
+            <li>A bird's-eye view of your culture's active patterns</li>
+            <li>Clarity on which pattern deserves your attention first</li>
+            <li>A glimpse of what your culture could look like on the other side</li>
+          </ul>
+        </div>
+        <div class="benefits-block choose">
+          <h4>Choose this over others when...</h4>
+          <ul>
+            <li>You're early in the process and need orientation before action</li>
+            <li>Budget or bandwidth is limited right now</li>
+            <li>You need to build internal buy-in before proposing a bigger engagement</li>
+            <li>You want a low-commitment way to experience Amy's approach firsthand</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THE DEEP DIVE -->
+  <div class="offer-card">
+    <div class="offer-header">
+      <div class="offer-header-left">
+        <span class="offer-tag tag-focus">Focused Session</span>
+        <h3>The Deep Dive</h3>
+        <span class="offer-duration">90 minutes · One pattern, one experiment</span>
+      </div>
+      </div>
+    </div>
+    <div class="offer-body">
+      <div>
+        <p class="offer-description">One pattern. The Stuck-to-Shift spectrum. One concrete experiment. Together you identify the organizational pattern causing the most tension in your culture, run it through the spectrum to see exactly where you are and where you want to be, name the culture risk it's feeding, and leave with a written summary and one practical experiment within 48 hours.</p>
+        <div class="offer-deliverable">
+          <strong>You leave with</strong>
+          Written pattern summary + one concrete experiment delivered within 48 hours.
+        </div>
+      </div>
+      <div class="offer-benefits">
+        <h4>This is right for you if...</h4>
+        <ul>
+          <li>You already know where the tension lives</li>
+          <li>You want something you can act on immediately</li>
+          <li>You're preparing for a team conversation or leadership offsite</li>
+          <li>You want to go deeper than The Map before committing to a team engagement</li>
+        </ul>
+      </div>
+      <div class="offer-benefits-row">
+        <div class="benefits-block outcomes">
+          <h4>What you gain</h4>
+          <ul>
+            <li>A precise read on one specific cultural tension</li>
+            <li>A written summary you can share with your team or leadership</li>
+            <li>One concrete experiment to run immediately — no waiting</li>
+            <li>A clear picture of the culture risk that pattern is feeding</li>
+          </ul>
+        </div>
+        <div class="benefits-block choose">
+          <h4>Choose this over others when...</h4>
+          <ul>
+            <li>You already know what's broken and need a path forward, not a full audit</li>
+            <li>You need something actionable before a leadership retreat or board meeting</li>
+            <li>The Map felt right but you want to go one level deeper before involving your team</li>
+            <li>You want a concrete artifact to bring back to your organization</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THE 30-DAY SHIFT -->
+  <div class="offer-card">
+    <div class="offer-header">
+      <div class="offer-header-left">
+        <span class="offer-tag tag-team">Team Experience</span>
+        <h3>The 30-Day Shift</h3>
+        <span class="offer-duration">Half-day workshop + 30-day experiment cycle + 60-min debrief · 8–20 people</span>
+      </div>
+      </div>
+    </div>
+    <div class="offer-body">
+      <div>
+        <p class="offer-description">A facilitated half-day for a specific team of 8 to 20 people. The team dot-votes on their top 3 patterns, runs each through the Stuck-to-Shift spectrum together, co-designs one shared experiment, and leaves with a Culture Compact: a living document of patterns named, commitments made, and the experiment they'll run together over the next 30 days. Followed by a debrief to assess what shifted.</p>
+        <div class="offer-deliverable">
+          <strong>You leave with</strong>
+          Culture Compact document + 30-day shared experiment + debrief session.
+        </div>
+      </div>
+      <div class="offer-benefits">
+        <h4>This is right for you if...</h4>
+        <ul>
+          <li>A specific team is stuck and needs a reset</li>
+          <li>You want your team to name their patterns, not just hear about them</li>
+          <li>You need something that creates shared language and commitment</li>
+          <li>You want a contained engagement with a clear 30-day arc</li>
+        </ul>
+      </div>
+      <div class="offer-benefits-row">
+        <div class="benefits-block outcomes">
+          <h4>What you gain</h4>
+          <ul>
+            <li>Shared language your whole team can use going forward</li>
+            <li>A Culture Compact: your team's written commitments and chosen experiment</li>
+            <li>A 30-day window of intentional practice, not just good intentions</li>
+            <li>A debrief that tells you what actually moved and what to focus on next</li>
+          </ul>
+        </div>
+        <div class="benefits-block choose">
+          <h4>Choose this over others when...</h4>
+          <ul>
+            <li>You need more than a one-on-one session — this is a team issue</li>
+            <li>You want embodied team experience, not a training they'll forget by Monday</li>
+            <li>You're ready to invest in one team before scaling to the whole org</li>
+            <li>Budget isn't at the Diagnosis level yet but you need to start moving</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THE DIAGNOSIS -->
+  <div class="offer-card">
+    <div class="offer-header">
+      <div class="offer-header-left">
+        <span class="offer-tag tag-assessment">Organizational Assessment</span>
+        <h3>The Diagnosis</h3>
+        <span class="offer-duration">6-week organizational assessment</span>
+      </div>
+      </div>
+    </div>
+    <div class="offer-body">
+      <div>
+        <p class="offer-description">A thorough 6-week look at your whole organization. Weeks 1–2: leadership intake interviews and cross-level focus groups. Week 3: synthesis and pattern mapping across all 8 organizational patterns. Week 4: a 3-hour diagnostic workshop with your leadership team. Week 5: delivery of a full 15–20 page Culture Report. Week 6: a 90-minute leadership debrief to set 90-day priorities.</p>
+        <div class="offer-deliverable">
+          <strong>You leave with</strong>
+          Full Culture Report: all 8 patterns scored, active culture risks, dream states, intervention roadmap using the Unlearning Cycle, and 90-day priorities.
+        </div>
+      </div>
+      <div class="offer-benefits">
+        <h4>This is right for you if...</h4>
+        <ul>
+          <li>You need the full picture before you design any intervention</li>
+          <li>Leadership needs evidence, not just anecdotes</li>
+          <li>You're planning a culture initiative and need a credible baseline</li>
+          <li>You want a standalone product or the natural first phase of a longer partnership</li>
+        </ul>
+      </div>
+      <div class="offer-benefits-row">
+        <div class="benefits-block outcomes">
+          <h4>What you gain</h4>
+          <ul>
+            <li>A complete, evidence-based picture of your culture across all 8 patterns</li>
+            <li>Voices from every level of the org — not just what leadership thinks is happening</li>
+            <li>A Culture Report you can actually use to make decisions and secure buy-in</li>
+            <li>A clear 90-day intervention roadmap so you know exactly what to do next</li>
+          </ul>
+        </div>
+        <div class="benefits-block choose">
+          <h4>Choose this over others when...</h4>
+          <ul>
+            <li>You're past the "something's wrong" feeling and need to know what and why</li>
+            <li>Leadership is ready to act but needs data to align around</li>
+            <li>You're preparing for a board conversation, strategic plan, or major initiative</li>
+            <li>You want to start the Culture Shift Partnership with a solid foundation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CULTURE SHIFT PARTNERSHIP -->
+  <div class="offer-card flagship">
+    <div class="flagship-banner">⭐ Flagship Engagement · Limited to 3 Founding Organizations</div>
+    <div class="offer-header">
+      <div class="offer-header-left">
+        <span class="offer-tag tag-partnership">Multi-Year Partnership</span>
+        <h3>The Culture Shift Partnership</h3>
+        <span class="offer-duration">3-year engagement · crawl, walk, run model</span>
+      </div>
+      </div>
+    </div>
+    <div class="offer-body">
+      <div>
+        <p class="offer-description">The full arc of culture change: diagnosis, design, practice, and eventual independence. Built on a crawl, walk, run model where Amy leads everything in Year 1, co-facilitates in Year 2, and transitions to quarterly coach in Year 3. By the end, your organization has an internal facilitator trained to run the work on their own.</p>
+
+        <div class="year-block">
+          <h5>Year 1 — Amy leads everything</h5>
+          <p>Amy leads everything. Q1: The Diagnosis. Q2: Culture Vision Lab + Culture Design Lab. Q3–Q4: Two full Practice and Evolve cycles with Unlearning Labs and Culture Co-Labs. Two Quarterly Culture Reviews.</p>
+        </div>
+        <div class="year-block">
+          <h5>Year 2 — Amy supports and co-facilitates</h5>
+          <p>Amy supports and co-facilitates. Three Practice and Evolve cycles. Facilitator training so an internal person can run labs independently. Four Quarterly Culture Reviews.</p>
+        </div>
+        <div class="year-block">
+          <h5>Year 3 — Amy as quarterly coach and advisor</h5>
+          <p>Amy as quarterly coach and advisor. Four 90-minute coaching calls. One annual culture review.</p>
+        </div>
+      </div>
+      <div>
+        <div class="offer-benefits">
+          <h4>This is right for you if...</h4>
+          <ul>
+            <li>You're done with one-off workshops that don't stick</li>
+            <li>Leadership is aligned and ready to invest in lasting culture change</li>
+            <li>You want to build internal capacity, not ongoing dependency</li>
+            <li>You're willing to be honest about what's not working</li>
+            <li>You want your organization to be part of something that gets documented and shared</li>
+          </ul>
+        </div>
+        <div class="pilot-callout">
+          <h4>Founding Organization Pilot Pricing</h4>
+          <p>Pilot pricing is available to 3 founding organizations in exchange for a case study, a testimonial at each phase, and a post-Year 1 debrief. Limited to 3 organizations — this offer won't be extended again.</p>
+        </div>
+      </div>
+      <div class="offer-benefits-row" style="padding: 20px 32px 28px; border-top: 1px solid rgba(0,61,91,0.08); display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+        <div class="benefits-block outcomes">
+          <h4>What you gain</h4>
+          <ul>
+            <li>A full cultural diagnosis with real data from every level</li>
+            <li>A designed culture vision your whole org helped build</li>
+            <li>12-week practice cycles that make new behaviors stick through repetition</li>
+            <li>An internal facilitator trained and ready by Year 2</li>
+            <li>Three years of measurable culture progress, documented and owned by you</li>
+          </ul>
+        </div>
+        <div class="benefits-block choose">
+          <h4>Choose this over others when...</h4>
+          <ul>
+            <li>You've tried workshops before and they didn't stick</li>
+            <li>Leadership is genuinely aligned — not just nodding along</li>
+            <li>You want culture change that outlasts the engagement</li>
+            <li>You're willing to be a founding organization and help shape the model</li>
+            <li>You need to stop renting culture change and start owning it</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- SUBSTACK CTA -->
+<section style="background: var(--light-teal); padding: 48px 40px; text-align: center;">
+  <p style="font-family: 'Montserrat', Arial, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--teal); margin-bottom: 12px;">Go Deeper</p>
+  <h2 style="font-family: 'Montserrat', Arial, sans-serif; font-size: clamp(20px, 3.5vw, 28px); font-weight: 800; color: var(--navy); margin-bottom: 14px; max-width: 560px; margin-left: auto; margin-right: auto;">Want to understand the Pattern Shift Wheel?</h2>
+  <p style="font-size: 15px; color: var(--charcoal); max-width: 480px; margin: 0 auto 28px; line-height: 1.7;">The Pattern Shift Wheel is the framework at the heart of all this work — 8 organizational patterns, 8 dream states, and the path between them. We write about it on our Substack.</p>
+  <a href="https://cultureshiftstudio.substack.com" target="_blank" style="display: inline-block; background: var(--navy); color: var(--white); font-family: 'Montserrat', Arial, sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 14px 32px; border-radius: 4px; text-decoration: none;">Read on Substack →</a>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Not sure where to start?</h2>
+  <p>Start with The Map. One hour. You'll know exactly what you're looking at and what to do next.</p>
+  <a href="https://tidycal.com/amy-wilson/30-minute-meeting" class="cta-btn">Book a 30-Minute Call</a>
+</section>
+
+</body>
+</html>
